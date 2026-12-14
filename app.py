@@ -8,6 +8,11 @@ lop = [
 
 
 def dang_ky(ma_lop, ma_sv):
+    """Đăng ký sinh viên vào lớp kỹ năng nếu lớp tồn tại, còn chỗ và chưa đăng ký."""
+    if ma_sv is None or str(ma_sv).strip() == "":
+        return False
+
+    
     for item in lop:
         if item["ma"] == ma_lop:
             if len(item["ds_sv"]) >= item["si_so"]:
@@ -29,3 +34,8 @@ def chuyen_lop(ma_sv, lop_cu, lop_moi):
 
 if __name__ == "__main__":
     print("Đăng ký lớp kỹ năng")
+    print("ĐK L01 - SV01:", dang_ky("L01", "SV01"))   # True
+    print("ĐK trùng:", dang_ky("L01", "SV01"))        # False
+    print("ĐK L01 - SV02:", dang_ky("L01", "SV02"))   # True
+    print("ĐK đầy lớp:", dang_ky("L01", "SV03"))      # False
+    print("ĐK sai lớp:", dang_ky("L99", "SV03"))      # False
