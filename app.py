@@ -8,7 +8,15 @@ lop = [
 
 
 def dang_ky(ma_lop, ma_sv):
-    pass
+    for item in lop:
+        if item["ma"] == ma_lop:
+            if len(item["ds_sv"]) >= item["si_so"]:
+                return False
+            if ma_sv in item["ds_sv"]:
+                return False
+            item["ds_sv"].append(ma_sv)
+            return True
+    return False
 
 
 def xem_lop():
