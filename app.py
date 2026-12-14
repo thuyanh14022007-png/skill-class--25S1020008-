@@ -1,4 +1,4 @@
-HOC_PHI = 60000  # Thay bằng giá trị đúng theo MSSV của bạn!
+HOC_PHI = 90000  # Thay bằng giá trị đúng theo MSSV của bạn!
 
 lop = [
     {"ma": "L01", "ten": "Kỹ năng thuyết trình", "si_so": 2, "ds_sv": []},
