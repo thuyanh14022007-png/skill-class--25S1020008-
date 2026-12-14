@@ -37,8 +37,30 @@ def xem_lop():
     return tong_luot * HOC_PHI
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
-    pass
+    """Chuyển sinh viên từ lớp cũ sang lớp mới nếu mọi điều kiện đều hợp lệ."""
+    if lop_cu == lop_moi:
+        return False
 
+    obj_cu = None
+    obj_moi = None
+    for item in lop:
+        if item["ma"] == lop_cu:
+            obj_cu = item
+        if item["ma"] == lop_moi:
+            obj_moi = item
+
+    if obj_cu is None or obj_moi is None:
+        return False
+    if ma_sv not in obj_cu["ds_sv"]:
+        return False
+    if len(obj_moi["ds_sv"]) >= obj_moi["si_so"]:
+        return False
+    if ma_sv in obj_moi["ds_sv"]:
+        return False
+
+    obj_cu["ds_sv"].remove(ma_sv)
+    obj_moi["ds_sv"].append(ma_sv)
+    return True
 
 if __name__ == "__main__":
     print("Đăng ký lớp kỹ năng")
@@ -50,3 +72,8 @@ if __name__ == "__main__":
     print("ĐK L02 - SV02:", dang_ky("L02", "SV02"))   # True
     tong_phi = xem_lop()
     print("Tổng học phí đã thu:", tong_phi)
+    print("Chuyển L01 -> L03 (SV01):", chuyen_lop("SV01", "L01", "L03"))       # True
+    print("Chuyển khi SV không ở lớp cũ:", chuyen_lop("SV01", "L01", "L02")) # False
+    print("Chuyển sang lớp đã có SV:", chuyen_lop("SV02", "L01", "L02"))    # False
+    print("Chuyển sai mã lớp:", chuyen_lop("SV02", "L01", "L99"))            # False
+    print("Tổng học phí sau khi chuyển:", xem_lop())
