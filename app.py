@@ -37,6 +37,10 @@ def xem_lop():
     return tong_luot * HOC_PHI
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
+    """Chuyển sinh viên từ lớp cũ sang lớp mới nếu mọi điều kiện đều hợp lệ."""
+    if lop_cu == lop_moi:
+        return False
+
     obj_cu = None
     obj_moi = None
     for item in lop:
@@ -68,3 +72,8 @@ if __name__ == "__main__":
     print("ĐK L02 - SV02:", dang_ky("L02", "SV02"))   # True
     tong_phi = xem_lop()
     print("Tổng học phí đã thu:", tong_phi)
+    print("Chuyển L01 -> L03 (SV01):", chuyen_lop("SV01", "L01", "L03"))       # True
+    print("Chuyển khi SV không ở lớp cũ:", chuyen_lop("SV01", "L01", "L02")) # False
+    print("Chuyển sang lớp đã có SV:", chuyen_lop("SV02", "L01", "L02"))    # False
+    print("Chuyển sai mã lớp:", chuyen_lop("SV02", "L01", "L99"))            # False
+    print("Tổng học phí sau khi chuyển:", xem_lop())
