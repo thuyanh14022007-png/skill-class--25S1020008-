@@ -25,11 +25,15 @@ def dang_ky(ma_lop, ma_sv):
 
 
 def xem_lop():
+    """In thông tin các lớp kỹ năng và trả về tổng học phí đã thu."""
     tong_luot = 0
     for item in lop:
         so_sv = len(item["ds_sv"])
         tong_luot += so_sv
-        print(f"{item['ma']} - {item['ten']}: {so_sv}/{item['si_so']}")
+        print(
+            f"Mã lớp: {item['ma']} | Tên lớp: {item['ten']} | "
+            f"Đã đăng ký: {so_sv}/{item['si_so']}"
+        )
     return tong_luot * HOC_PHI
 
 def chuyen_lop(ma_sv, lop_cu, lop_moi):
@@ -43,3 +47,6 @@ if __name__ == "__main__":
     print("ĐK L01 - SV02:", dang_ky("L01", "SV02"))   # True
     print("ĐK đầy lớp:", dang_ky("L01", "SV03"))      # False
     print("ĐK sai lớp:", dang_ky("L99", "SV03"))      # False
+    print("ĐK L02 - SV02:", dang_ky("L02", "SV02"))   # True
+    tong_phi = xem_lop()
+    print("Tổng học phí đã thu:", tong_phi)
